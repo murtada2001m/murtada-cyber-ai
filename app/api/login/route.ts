@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "../../lib/prisma";
+import { createSession } from "../../lib/session";
 
 type LoginPayload = {
   email?: unknown;
@@ -58,6 +59,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    await createSession(user.id);
     return NextResponse.json(
       {
         message: "تم تسجيل الدخول بنجاح.",
